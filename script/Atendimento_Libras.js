@@ -214,6 +214,15 @@ document.addEventListener("DOMContentLoaded", function () {
 
         modalSintomas.classList.add("ativo");
         document.body.classList.add("modal-aberto");
+
+        // Reinicia a reprodução dos vídeos ao abrir o modal
+        requestAnimationFrame(() => {
+            videosSintomas.forEach(video => {
+                video.play().catch(error => {
+                    console.warn("Não foi possível reproduzir o vídeo:", error);
+                });
+            });
+        });
     }
 
     function alternarSintoma(sintoma) {
