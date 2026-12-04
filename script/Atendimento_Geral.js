@@ -26,7 +26,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     function removerCaracteresInvalidosSintomas(texto) {
-        return texto.normalize("NFC").replace(/[^A-Za-zÀ-ÖØ-öø-ÿ\s,]/g, "");
+        return texto.normalize("NFC").replace(/[^A-Za-zÀ-ÖØ-öø-ÿ0-9\s,]/g, "");
     }
 
     nomeInput.addEventListener("input", function () {
@@ -70,7 +70,7 @@ document.addEventListener("DOMContentLoaded", function () {
         function validarSintomas(sintomas) {
             sintomas = sintomas.trim();
 
-            const regex = /^[A-Za-zÀ-ÖØ-öø-ÿ\s,]+$/;
+            const regex = /^[A-Za-zÀ-ÖØ-öø-ÿ0-9\s,]+$/;
 
             if (!regex.test(sintomas)) {
                 return false;
